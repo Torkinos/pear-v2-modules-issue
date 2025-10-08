@@ -20,7 +20,7 @@ async function sendRequest() {
 
     const res = await req.reply()
 
-    console.log('Response from main process:', JSON.parse(res))
+    console.log('Response from main process:', res)
 }
 
 sendRequest()
