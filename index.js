@@ -1,7 +1,7 @@
 
 import Runtime from 'pear-electron'
 import Bridge from 'pear-bridge'
-import pearRun from 'pear-run'
+import RPC from 'bare-rpc'
 
 const bridge = new Bridge()
 await bridge.ready()
@@ -11,17 +11,18 @@ const pipe = await runtime.start({ bridge })
 
 pipe.on('close', () => Pear.exit())
 
-console.log('Pear.app.dir', Pear.app.dir)
-console.log('Pear.app.appLink', Pear.app.applink)
+const rpc = new RPC(pipe, async (req) => {
+    console.log(`Received command: ${req.command}`, req.data)
 
-// run worker
-const workerPipe = pearRun(
-    Pear.app.applink + '/node_modules/pear-v2-modules-issue-worker-module/index.js',
-)
-
-Pear.teardown(() => {
-    if (workerPipe) {
-        workerPipe.end()
+    switch (req.command) {
+        case 1:
+            req.reply('pong')
+            break
+        default:
+            req.reply('Unknown command')
+            break
     }
 })
+
+
 

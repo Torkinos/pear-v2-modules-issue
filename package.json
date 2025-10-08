@@ -20,8 +20,11 @@
     "pear-interface": "1.0.0"
   },
   "dependencies": {
+    "bare-rpc": "0.2.13",
+    "framed-stream": "1.0.1",
     "pear-bridge": "1.2.4",
     "pear-electron": "1.7.22",
+    "pear-pipe": "1.0.3",
     "pear-run": "1.0.1",
     "pear-v2-modules-issue-worker-module": "github:torkinos/pear-v2-modules-issue-worker-module"
   }
